@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS readings (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     reading_date DATE NOT NULL,
+    reading_time TIME NOT NULL DEFAULT CURRENT_TIME,
     time_slot VARCHAR(30) NOT NULL CHECK (
         time_slot IN ('Morning', 'After breakfast', 'After lunch', 'After dinner')
     ),
